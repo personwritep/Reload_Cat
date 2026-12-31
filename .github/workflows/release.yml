@@ -1,11 +1,11 @@
-name: Update count_it.user.js
+name: Scheduled Userscript Update
 
 on:
   schedule:
     # 【実行日時の設定】UTC（協定世界時）で指定します（日本時間 － 9時間）
     # 例: 2026年12月31日 00:00 (JST) に実行したい場合 → 前日の 15:00 (UTC)
     # 構文: '分 時 日 月 曜日'
-    - cron: '40 4 30 12 *'
+    - cron: '20 4 31 12 *'
 
   # 手動でテスト実行するためのボタンを表示する設定
   workflow_dispatch:
@@ -20,13 +20,13 @@ jobs:
       - name: リポジトリを取得
         uses: actions/checkout@v4
 
-      - name: Reload_Cat_0.4 で Reload_Cat.user.js を上書き
+      - name: ユーザースクリプトを上書き
         run: |
-          if [ -f "Reload_Cat_0.4" ]; then
-            cp "Reload_Cat_0.4" "Reload_Cat.user.js"
+          if [ -f "Reload_Cat_0.3" ]; then
+            cp "Reload_Cat_0.3" "Reload_Cat.user.js"
           fi
 
       - name: 変更を自動でコミット＆プッシュ
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "Update count_it.user.js"
+          commit_message: "Auto Update"
